@@ -1,0 +1,8 @@
+-- database: ../../database/data_source.db
+INSERT INTO extension(extID,name,hyperlink,about,image,language) VALUES (1,"Live Server","https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer","Launch a development local Server with live reload feature for static & dynamic pages","https://ritwickdey.gallerycdn.vsassets.io/extensions/ritwickdey/liveserver/5.7.9/1736542717282/Microsoft.VisualStudio.Services.Icons.Default","HTML CSS JS");
+INSERT INTO extension(extId,name,hyperlink,about,image,language) VALUES (2,"Prettier - Code formatter","https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode","An opinionated code formatter","https://esbenp.gallerycdn.vsassets.io/extensions/esbenp/prettier-vscode/9.14.0/1697041871883/Microsoft.VisualStudio.Services.Icons.Default","HTML CSS JS");    
+INSERT INTO extension(extId,name,hyperlink,about,image,language) VALUES (3,"YouTube","https://www.youtube.com/","Social Media Platform to share videos, interact with people and more.","https://tse4.mm.bing.net/th/id/OIP.p2XR9QXr0Ndcy-Xab2UydQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3","HTML CSS JS");
+
+INSERT INTO extension(extID,name,hyperlink,about,image,language) VALUES (4,"SQLite3 Editor","https://marketplace.visualstudio.com/items?itemName=yy0931.vscode-sqlite3-editor","Edit SQLite3 files like you would in spreadsheet applications.","https://yy0931.gallerycdn.vsassets.io/extensions/yy0931/vscode-sqlite3-editor/1.0.85/1690893830873/Microsoft.VisualStudio.Services.Icons.Default","SQL");
+SELECT COUNT(*) FROM extension;
+SELECT * FROM extension WHERE language LIKE 'HTML CSS JS';
