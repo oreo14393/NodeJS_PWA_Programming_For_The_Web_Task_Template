@@ -43,11 +43,20 @@ db.all("SELECT * FROM extension", function (err, rows) {
 const express = require("express");
 const path = require("path");
 const app = express();
+const users = [];
+app.get("/users", (req, res) => {
+  res.json(users);
+});
+app.get("/users", (req, res) => {});
+app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-
-let bodyParser = require("body-parser");
-app.use(bodyParser.urlencoded({ extended: false }));
-
+app.post("/users", (req, res) => {
+  const user = { name: req.body.name, password: req.body.password };
+  users.push(user);
+  res.status(201).send();
+  let bodyParser = require("body-parser");
+  app.use(bodyParser.urlencoded({ extended: false }));
+});
 app.get("/", function (req, res) {
   res.sendFile(path.join(__dirname, "public/index.html"));
 });
@@ -67,7 +76,7 @@ app.post("/add.html", function (req, res) {
           // Handle duplicate email error
           if (err.message.includes("UNIQUE constraint failed")) {
             return res.send(
-              "This email is already registered in our distribution list."
+              "This email is already registered in our distribution list.",
             );
           }
           return console.log(err.message);
@@ -77,15 +86,15 @@ app.post("/add.html", function (req, res) {
             req.body.name +
             ", we have added your email " +
             req.body.email +
-            " to our distribution list."
+            " to our distribution list.",
         );
-      }
+      },
     );
   });
 });
 
 app.listen(5000, () =>
   console.log(
-    "Server is running on Port 5000, visit http://localhost:5000/ or http://127.0.0.1:5000 to access your website"
-  )
+    "Server is running on Port 5000, visit http://localhost:5000/ or http://127.0.0.1:5000 to access your website",
+  ),
 );

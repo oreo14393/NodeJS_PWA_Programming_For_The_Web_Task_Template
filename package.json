@@ -4,6 +4,7 @@
   "description": "A demo Node.JS Progressive Web Application with a SQLite backend.",
   "main": "index.js",
   "scripts": {
+    "devStart": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js"
   },
@@ -11,6 +12,7 @@
   "author": "Ben Jones",
   "license": "CC-BY-NC-SA-4.0",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^1.20.3",
     "express": "^4.22.3",
     "sqlite": "^5.1.1",
@@ -21,6 +23,11 @@
   },
   "allowScripts": {
     "sqlite@5.1.1": true,
-    "express@4.22.3": true
+    "express@4.22.3": true,
+    "bcrypt@6.0.0": true,
+    "nodemon@3.1.14": true
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
