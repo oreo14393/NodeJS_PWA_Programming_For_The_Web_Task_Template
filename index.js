@@ -39,10 +39,12 @@ db.all("SELECT * FROM extension", function (err, rows) {
 });
 
 // Insert additional backend js above the express server configuration
-
+let bodyParser = require("body-parser");
+app.use(bodyParser.urlencoded({ extended: false }));
 const express = require("express");
 const path = require("path");
 const app = express();
+const bcrypt = require("bcrypt");
 const users = [];
 app.get("/users", (req, res) => {
   res.json(users);
@@ -50,13 +52,23 @@ app.get("/users", (req, res) => {
 app.get("/users", (req, res) => {});
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-app.post("/users", (req, res) => {
-  const user = { name: req.body.name, password: req.body.password };
-  users.push(user);
-  res.status(201).send();
-  let bodyParser = require("body-parser");
-  app.use(bodyParser.urlencoded({ extended: false }));
+
+app.post("/users", async (req, res) => {
+  try {
+    const salt = await bycrypt.genSalt();
+    const hashedPassword = await bycrypt.hash(req.body.password, salt);
+    console.log(salt);
+    console.log(hashedPassword);
+    const user = { name: req.body.name, password: hashedPassword };
+    users.push(user);
+    res.status(201).send();
+    let bodyParser = require("body-parser");
+    app.use(bodyParser.urlencoded({ extended: false }));
+  } catch {
+    res.status(500).send();
+  }
 });
+
 app.get("/", function (req, res) {
   res.sendFile(path.join(__dirname, "public/index.html"));
 });

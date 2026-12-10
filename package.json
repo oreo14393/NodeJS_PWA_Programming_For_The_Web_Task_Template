@@ -13,7 +13,7 @@
   "license": "CC-BY-NC-SA-4.0",
   "dependencies": {
     "bcrypt": "^6.0.0",
-    "body-parser": "^1.20.3",
+    "body-parser": "^1.20.9",
     "express": "^4.22.3",
     "sqlite": "^5.1.1",
     "sqlite3": "^5.1.7"
@@ -25,7 +25,8 @@
     "sqlite@5.1.1": true,
     "express@4.22.3": true,
     "bcrypt@6.0.0": true,
-    "nodemon@3.1.14": true
+    "nodemon@3.1.14": true,
+    "body-parser@1.20.9": true
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
