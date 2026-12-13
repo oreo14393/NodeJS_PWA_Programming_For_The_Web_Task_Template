@@ -39,24 +39,52 @@ db.all("SELECT * FROM extension", function (err, rows) {
 });
 
 // Insert additional backend js above the express server configuration
-let bodyParser = require("body-parser");
-app.use(bodyParser.urlencoded({ extended: false }));
+
 const express = require("express");
 const path = require("path");
 const app = express();
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 const bcrypt = require("bcrypt");
 const users = [];
+app.get("/api/random-quote", (req, res) => {
+  db.get(
+    "SELECT quote FROM quotes ORDER BY RANDOM() LIMIT 1",
+    [],
+    (err, row) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+
+      if (!row) {
+        return res.status(404).json({ error: "No quotes found" });
+      }
+
+      res.json(row);
+    },
+  );
+});
 app.get("/users", (req, res) => {
   res.json(users);
 });
 app.get("/users", (req, res) => {});
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+app.post("/api/quotes", (req, res) => {
+  const quote = req.body.quote;
 
+  db.run("INSERT INTO quotes (quote) VALUES (?)", [quote], function (err) {
+    if (err) {
+      return res.status(500).send(err.message);
+    }
+
+    res.redirect("/add.html");
+  });
+});
 app.post("/users", async (req, res) => {
   try {
-    const salt = await bycrypt.genSalt();
-    const hashedPassword = await bycrypt.hash(req.body.password, salt);
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(req.body.password, salt);
     console.log(salt);
     console.log(hashedPassword);
     const user = { name: req.body.name, password: hashedPassword };
@@ -77,12 +105,22 @@ app.get("/", function (req, res) {
 app.get("/add.html", function (req, res) {
   res.sendFile(path.join(__dirname, "public/add.html"));
 });
+app.post("/api/quotes", (req, res) => {
+  const quote = req.body.quote;
 
+  db.run("INSERT INTO quotes (quote) VALUES (?)", [quote], function (err) {
+    if (err) {
+      return res.status(500).send(err.message);
+    }
+
+    res.redirect("/add.html");
+  });
+});
 app.post("/add.html", function (req, res) {
   db.serialize(() => {
     db.run(
       "INSERT INTO contact_list(email,name) VALUES(?,?)",
-      [req.body.email, req.body.name],
+      [req.body.email],
       function (err) {
         if (err) {
           // Handle duplicate email error
@@ -104,9 +142,40 @@ app.post("/add.html", function (req, res) {
     );
   });
 });
+app.use(express.json());
+
+// get one random quote
+app.get("/api/quotes", (req, res) => {
+  db.get("SELECT quote FROM quotes ORDER BY RANDOM() LIMIT 1", (err, row) => {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.json({ quote: row ? row.quote : "No quotes yet. Add one!" });
+  });
+});
+
+// save a new quote
+app.post("/api/quotes", (req, res) => {
+  const quote = String(req.body.quote || "").trim();
+  if (!quote) return res.status(400).json({ error: "Quote is empty" });
+
+  db.run("INSERT INTO quotes (quote) VALUES (?)", [quote], (err) => {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.status(201).json({ ok: true });
+  });
+});
 
 app.listen(5000, () =>
   console.log(
     "Server is running on Port 5000, visit http://localhost:5000/ or http://127.0.0.1:5000 to access your website",
   ),
 );
+app.post("/api/quotes", (req, res) => {
+  const quote = req.body.quote;
+
+  db.run("INSERT INTO quotes (quote) VALUES (?)", [quote], function (err) {
+    if (err) {
+      return res.status(500).send(err.message);
+    }
+
+    res.redirect("/add.html");
+  });
+});
