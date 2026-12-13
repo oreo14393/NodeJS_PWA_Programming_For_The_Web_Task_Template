@@ -10,6 +10,9 @@ const assets = [
   "icons/icon-512x512.png",
   "icons/desktop_screenshot.png",
   "icons/mobile_screenshot.png",
+  "index.html",
+  "add.html",
+  "frontEndData.json",
 ];
 
 const CATALOGUE_ASSETS = "catalogue-assets";

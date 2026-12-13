@@ -23,10 +23,10 @@ function appendData(data) {
   document.querySelector(".container").innerHTML = result;
 }
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
+  window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("js/serviceworker.js")
-      .then((res) => console.log("service worker registered"))
+      .register("serviceworker.js")
+      .then(() => console.log("service worker registered"))
       .catch((err) => console.log("service worker not registered", err));
   });
 }
