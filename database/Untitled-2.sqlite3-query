@@ -1,0 +1,17 @@
+-- database: ./data_source.db
+
+SELECT * FROM extension
+ORDER BY `name` ASC;
+
+CREATE TABLE review (
+  reviewID INTEGER PRIMARY KEY AUTOINCREMENT,
+  extID INTEGER NOT NULL,
+  comment TEXT NOT NULL,
+  FOREIGN KEY (extID) REFERENCES extension(extID)
+);
+
+INSERT INTO review (extID, comment) VALUES (1, 'Saves me refreshing the page.');
+
+SELECT extension.name, review.comment
+FROM extension
+JOIN review ON extension.extID = review.extID;
